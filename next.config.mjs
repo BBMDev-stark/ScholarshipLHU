@@ -4,7 +4,10 @@ export default (phase) => ({
   distDir: phase === PHASE_DEVELOPMENT_SERVER || process.env.VERCEL === "1"
     ? ".next"
     : ".next-release",
-  outputFileTracingIncludes: { "/api/**": ["./public/lhu.png", "./lib/schema.sql"] },
+  outputFileTracingIncludes: {
+    "/**": ["./lib/schema.sql"],
+    "/api/**": ["./public/lhu.png", "./lib/schema.sql"],
+  },
   serverExternalPackages: [
     "pg",
     "@electric-sql/pglite",

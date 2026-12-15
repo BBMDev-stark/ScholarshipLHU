@@ -14,15 +14,22 @@ export const secret = () => randomBytes(32).toString("hex");
 export const digest = (s: string) =>
   createHash("sha256").update(s).digest("hex");
 export async function db() {
+  let stage = "schema-file";
+  let pendingPool: Pool | undefined;
   return (g.fitDB ??= (async () => {
     let api: DB;
     let schema = await fs.readFile(
       path.join(process.cwd(), "lib/schema.sql"),
       "utf8",
     );
-    if (process.env.DATABASE_URL) {
-      const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-      await pool.query(schema);
+    const connectionString = process.env.DATABASE_URL?.trim();
+    stage = "DATABASE_URL";
+    if (connectionString) {
+      if (!/^postgres(?:ql)?:\/\//i.test(connectionString))
+        throw Error("DATABASE_URL phải bắt đầu bằng postgresql:// hoặc postgres://");
+      const pool = new Pool({ connectionString });
+      pendingPool = pool;
+      stage = "postgres-connect";
       api = {
         q: async (s, p) => (await pool.query(s, p)).rows,
         tx: async (f) => {
@@ -49,6 +56,7 @@ export async function db() {
       const localDir = process.env.FIT_DATA_DIR || ".data";
       await fs.mkdir(localDir, { recursive: true });
       const pg = new PGlite(path.resolve(localDir, "pg"));
+      stage = "local-schema";
       await pg.exec(schema);
       api = {
         q: async (s, p) => (await pg.query<Row>(s, p)).rows,
@@ -59,6 +67,13 @@ export async function db() {
       };
     }
     await api.tx(async (q) => {
+      if (pendingPool) {
+        // Serialize schema changes and bootstrap across concurrent serverless starts.
+        stage = "postgres-schema";
+        await q("SELECT pg_advisory_xact_lock(4602026)");
+        await q(schema);
+      }
+      stage = "catalogs";
       for (const [kind, items] of Object.entries({
         category: {
           NOI_BO: "Nội bộ Khoa / Trường",
@@ -86,6 +101,7 @@ export async function db() {
           status_template: "Đơn {code}: {status}. {note}",
         }),
       ]);
+      stage = "admin";
       if (!(await q("SELECT id FROM admins LIMIT 1")).length) {
         let email = process.env.ADMIN_EMAIL,
           password = process.env.ADMIN_PASSWORD;
@@ -111,6 +127,7 @@ export async function db() {
           );
         }
       }
+      stage = "scholarships";
       if (
         process.env.FIT_LHU_2026 === "1" ||
         (!process.env.DATABASE_URL && !process.env.FIT_DATA_DIR)
@@ -186,6 +203,8 @@ export async function db() {
     });
     return api;
   })().catch((e) => {
+    console.error("FIT DB initialization", { stage, code: e?.code ?? "INIT_FAILED" });
+    if (pendingPool) void pendingPool.end().catch(() => {});
     delete g.fitDB;
     throw e;
   }));
