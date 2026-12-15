@@ -1,0 +1,230 @@
+0 ĐẶC TẢ HỆ THỐNG THÔNG TIN HỌC BỔNG KHOA CNTT (FIT Scholarship Hub)
+1 Tài liệu đặc tả phục vụ phát triển hệ thống thuộc sáng kiến năm học 2026–2027: "Giải pháp số hoá và dự báo chu kỳ cơ hội học thuật cấp khoa nhằm nâng cao tỷ lệ tham gia và kết quả trúng tuyển đề tài, học bổng của giảng viên và sinh viên" Tác giả: Bùi Xuân Cảnh, Trần Thị Diệu Hiền – Khoa Công nghệ thông tin, Trường Đại học Lạc Hồng. Phiên bản: 1.0 – 12/2026
+2 1. Mục tiêu
+3 Xây dựng một trang web tập trung toàn bộ thông tin học bổng dành cho sinh viên Khoa CNTT, cho phép:
+4 Sinh viên tra cứu học bổng, xem điều kiện, hạn nộp và đăng ký trực tuyến mà không cần tạo tài khoản (chỉ khai báo MSSV, họ tên, SĐT, email, lớp, khoa…).
+5 Admin (Khoa) đăng, sửa, đóng học bổng; quản lý danh sách sinh viên đăng ký; duyệt hồ sơ; xuất Excel; xem thống kê.
+6 Hệ thống nhắc hạn tự động và lưu dữ liệu theo từng năm để phục vụ dự báo chu kỳ và báo cáo nghiệm thu sáng kiến.
+7 1.1. Phạm vi phiên bản 1 (MVP – bắt buộc)
+8 Danh sách và chi tiết học bổng, lọc theo nhóm.
+9 Form đăng ký của sinh viên.
+10 Tra cứu trạng thái đăng ký bằng MSSV + email.
+11 Trang admin: quản lý học bổng, quản lý đơn đăng ký, xuất Excel, thống kê cơ bản.
+12 Email xác nhận khi sinh viên đăng ký.
+13 1.2. Phạm vi phiên bản 2 (mở rộng)
+14 Nhắc hạn tự động theo mốc 60 – 30 – 7 ngày.
+15 Lịch học bổng trong năm (dự báo chu kỳ).
+16 AI gợi ý học bổng phù hợp, AI chuẩn hóa thông báo.
+17 Thư viện hồ sơ mẫu đã đạt học bổng.
+18 Mở rộng sang cơ hội đề tài, tài trợ cho giảng viên.
+19 2. Đối tượng sử dụng và phân quyền
+20 Vai trò | Đăng nhập | Quyền chính |
+21 Khách / Sinh viên | Không cần | Xem học bổng, đăng ký, tra cứu trạng thái đơn của mình |
+22 Biên tập viên (Editor) | Có | Tạo, sửa học bổng; xem và cập nhật trạng thái đơn |
+23 Quản trị (Admin) | Có | Toàn quyền: học bổng, đơn, tài khoản admin, danh mục, cấu hình, xuất dữ liệu |
+24 Sinh viên không có tài khoản. Mỗi lượt đăng ký được nhận diện bằng MSSV + email.
+25 3. Phân loại học bổng
+26 Mã | Nhóm học bổng | Ví dụ |
+27 NOI_BO | Học bổng nội bộ Khoa / Trường | Khuyến khích học tập theo kết quả học kỳ |
+28 KHO_KHAN | Học bổng tài trợ sinh viên có hoàn cảnh khó khăn | Học bổng doanh nghiệp, cựu sinh viên tài trợ hằng năm |
+29 THANH_TICH | Học bổng thành tích | NCKH, thi đấu, cuộc thi sáng tạo |
+30 QUOC_TE | Học bổng / chương trình quốc tế | Trao đổi, du học, khóa ngắn hạn |
+31 Danh mục nhóm do Admin quản lý (thêm, sửa, ẩn được).
+32 4. Chức năng phía sinh viên
+33 4.1. Trang chủ
+34 Banner giới thiệu ngắn.
+35 Khối "Sắp hết hạn": các học bổng còn ≤ 14 ngày.
+36 Khối "Mới đăng".
+37 Ô tìm kiếm theo tên học bổng.
+38 Lối tắt 4 nhóm học bổng.
+39 4.2. Danh sách học bổng
+40 Hiển thị dạng thẻ: tên, nhóm, giá trị, số suất, hạn nộp, nhãn trạng thái (Đang mở / Sắp mở / Đã đóng).
+41 Bộ lọc: nhóm học bổng, trạng thái, khóa (K23, K24…), ngành.
+42 Sắp xếp: hạn nộp gần nhất (mặc định), mới nhất, giá trị cao nhất.
+43 Phân trang 12 thẻ/trang.
+44 4.3. Chi tiết học bổng
+45 Tên, nhóm, đơn vị tài trợ, giá trị mỗi suất, số suất.
+46 Đối tượng và điều kiện (ví dụ: GPA ≥ 3.2, không nợ môn, có hoàn cảnh khó khăn có xác nhận).
+47 Hồ sơ cần chuẩn bị.
+48 Thời gian mở đăng ký – hạn nộp – thời gian xét – thời gian công bố.
+49 Chu kỳ (hằng năm / mỗi học kỳ / một lần).
+50 File đính kèm (thông báo gốc PDF, biểu mẫu).
+51 Nút "Đăng ký ngay" (chỉ hiện khi đang mở).
+52 Đồng hồ đếm ngược đến hạn nộp.
+53 4.4. Form đăng ký
+54 Trường | Bắt buộc | Kiểu | Ràng buộc |
+55 Mã số sinh viên (MSSV) | ✔ | Text | Đúng 9 chữ số (ví dụ 123000956); kiểm tra bằng regex ^\d{9}$ |
+56 Họ và tên | ✔ | Text | 2–100 ký tự, tự viết hoa chữ cái đầu |
+57 Ngày sinh |  | Date |  |
+58 Giới tính |  | Select | Nam / Nữ / Khác |
+59 Số điện thoại | ✔ | Text | Regex số Việt Nam ^0[35789]\d{8}$ |
+60 Email | ✔ | Email | Định dạng email hợp lệ (cho phép Gmail và email @lhu.edu.vn) |
+61 Lớp | ✔ | Text | Ví dụ 23AI111 |
+62 Khoa | ✔ | Select | Mặc định "Công nghệ thông tin" |
+63 Ngành | ✔ | Select | Danh mục do Admin quản lý |
+64 Khóa | ✔ | Select | K22, K23, K24, K25… |
+65 Điểm trung bình tích lũy (GPA) | Tùy học bổng | Number | 0.00 – 4.00 |
+66 Điểm rèn luyện | Tùy học bổng | Number | 0 – 100 |
+67 Hoàn cảnh gia đình / lý do đăng ký | Tùy học bổng | Textarea | Tối đa 2.000 ký tự |
+68 File minh chứng | Tùy học bổng | Upload | PDF/JPG/PNG, tối đa 5 file, mỗi file ≤ 5 MB |
+69 Đồng ý xử lý dữ liệu cá nhân | ✔ | Checkbox | Bắt buộc tích (theo Nghị định 13/2023/NĐ-CP) |
+70 Trường tùy biến theo học bổng: Admin chọn những trường nào hiển thị hoặc bắt buộc cho từng học bổng (xem mục 5.2), và có thể thêm câu hỏi riêng (ví dụ: "Bạn đã từng nhận học bổng này chưa?").
+71 Quy tắc nghiệp vụ:
+72 Một MSSV chỉ đăng ký một lần cho mỗi học bổng. Nếu đăng ký lại thì báo "Bạn đã đăng ký học bổng này" và gợi ý tra cứu.
+73 Không cho đăng ký khi học bổng đã quá hạn hoặc đã đủ số lượng hồ sơ tối đa (nếu Admin có đặt giới hạn).
+74 Sau khi gửi: hiện mã đơn (ví dụ HB2026-00123) và gửi email xác nhận kèm mã đơn.
+75 Sinh viên được sửa đơn bằng liên kết trong email, cho tới hạn nộp.
+76 Chống spam: CAPTCHA (Cloudflare Turnstile hoặc reCAPTCHA) và giới hạn 5 lần gửi / IP / 10 phút.
+77 4.5. Tra cứu trạng thái
+78 Nhập MSSV + email, hệ thống hiện danh sách đơn của sinh viên đó cùng trạng thái.
+79 Các trạng thái: Đã nhận → Đang xét → Đạt / Không đạt / Cần bổ sung.
+80 Khi trạng thái là "Cần bổ sung": hiện ghi chú của Admin và cho tải thêm file.
+81 4.6. Đăng ký nhận thông báo (phiên bản 2)
+82 Sinh viên để lại email và chọn nhóm học bổng quan tâm, để nhận email khi có học bổng mới và khi sắp hết hạn.
+83 5. Chức năng phía Admin
+84 Đường dẫn: /admin. Đăng nhập bằng email và mật khẩu (hoặc Google OAuth giới hạn tên miền @lhu.edu.vn).
+85 5.1. Dashboard
+86 Thẻ số liệu: số học bổng đang mở, tổng đơn đăng ký, đơn mới trong 7 ngày, số sinh viên đạt học bổng.
+87 Biểu đồ số đơn theo ngày (30 ngày gần nhất).
+88 Biểu đồ số đơn theo nhóm học bổng.
+89 Bảng "Học bổng sắp hết hạn".
+90 Thống kê theo năm học (phục vụ báo cáo nghiệm thu sáng kiến): số học bổng đã đăng, số lượt xem, số đơn, số sinh viên đạt, tổng giá trị học bổng sinh viên nhận.
+91 5.2. Quản lý học bổng (CRUD)
+92 Danh sách có tìm kiếm, lọc theo nhóm, trạng thái, năm học.
+93 Tạo / sửa học bổng với các trường:
+94 Tên, nhóm, đơn vị tài trợ, mô tả (trình soạn thảo rich text).
+95 Giá trị mỗi suất (VNĐ hoặc ghi chú như "Miễn 50% học phí"), số suất.
+96 Đối tượng, điều kiện, hồ sơ cần chuẩn bị.
+97 Ngày mở, hạn nộp, ngày công bố kết quả.
+98 Chu kỳ: HANG_NAM / HOC_KY / MOT_LAN, và tháng mở dự kiến (dùng cho dự báo).
+99 Giới hạn số đơn tối đa (không bắt buộc).
+100 Cấu hình form: bật/tắt và đặt bắt buộc cho các trường GPA, điểm rèn luyện, hoàn cảnh, file minh chứng; thêm câu hỏi riêng (text, chọn một, chọn nhiều, upload).
+101 File đính kèm.
+102 Trạng thái hiển thị: Nháp / Công khai / Ẩn.
+103 Nhân bản học bổng sang năm học mới (dành cho học bổng hằng năm), giữ nguyên cấu hình, chỉ đổi ngày.
+104 Xem trước trước khi công khai.
+105 5.3. Quản lý đơn đăng ký
+106 Bảng đơn theo từng học bổng: mã đơn, MSSV, họ tên, lớp, SĐT, email, GPA, ngày nộp, trạng thái.
+107 Lọc theo trạng thái và lớp; tìm theo MSSV hoặc tên.
+108 Xem chi tiết đơn, tải file minh chứng.
+109 Cập nhật trạng thái (từng đơn hoặc hàng loạt), ghi chú nội bộ, ghi chú gửi sinh viên.
+110 Tự động gửi email cho sinh viên khi trạng thái đổi sang Đạt / Không đạt / Cần bổ sung (Admin bật hoặc tắt).
+111 Xuất Excel (.xlsx) danh sách đơn của một học bổng, kèm tất cả các trường và câu hỏi riêng.
+112 Tải toàn bộ file minh chứng dạng .zip.
+113 Cảnh báo đơn trùng (cùng MSSV với email khác nhau).
+114 5.4. Danh mục
+115 Nhóm học bổng, ngành, khóa, lớp (có thể nhập lớp từ file Excel).
+116 5.5. Tài khoản quản trị
+117 Thêm, khóa tài khoản; phân vai trò Admin hoặc Editor.
+118 Nhật ký thao tác (audit log): ai, làm gì, lúc nào.
+119 5.6. Cấu hình
+120 Thông tin Khoa, logo, email gửi đi (SMTP), mẫu nội dung email.
+121 Bật/tắt CAPTCHA, các mốc nhắc hạn (mặc định 60, 30, 7 ngày).
+122 6. Thiết kế cơ sở dữ liệu (PostgreSQL / MySQL)
+123 -- Nhóm học bổngscholarship_categories (  id            SERIAL PRIMARY KEY,  code          VARCHAR(30) UNIQUE NOT NULL,   -- NOI_BO, KHO_KHAN, THANH_TICH, QUOC_TE  name          VARCHAR(100) NOT NULL,  sort_order    INT DEFAULT 0,  is_active     BOOLEAN DEFAULT TRUE);-- Học bổngscholarships (  id              SERIAL PRIMARY KEY,  slug            VARCHAR(200) UNIQUE NOT NULL,  title           VARCHAR(255) NOT NULL,  category_id     INT REFERENCES scholarship_categories(id),  sponsor         VARCHAR(255),  description     TEXT,  eligibility     TEXT,                -- đối tượng, điều kiện  required_docs   TEXT,                -- hồ sơ cần chuẩn bị  amount_value    BIGINT,              -- giá trị mỗi suất (VNĐ), có thể NULL  amount_note     VARCHAR(255),        -- ví dụ "Miễn 50% học phí"  quota           INT,                 -- số suất  max_applications INT,                -- giới hạn số đơn (NULL = không giới hạn)  open_at         TIMESTAMP NOT NULL,  deadline_at     TIMESTAMP NOT NULL,  result_at       TIMESTAMP,  cycle           VARCHAR(20) DEFAULT 'HANG_NAM',  -- HANG_NAM | HOC_KY | MOT_LAN  expected_month  SMALLINT,            -- tháng mở dự kiến (1-12) để dự báo  academic_year   VARCHAR(9) NOT NULL, -- '2026-2027'  form_config     JSONB NOT NULL DEFAULT '{}',  -- cấu hình trường bật/tắt/bắt buộc  status          VARCHAR(20) DEFAULT 'DRAFT',  -- DRAFT | PUBLISHED | HIDDEN  view_count      INT DEFAULT 0,  cloned_from_id  INT REFERENCES scholarships(id),  created_by      INT REFERENCES admins(id),  created_at      TIMESTAMP DEFAULT NOW(),  updated_at      TIMESTAMP DEFAULT NOW());-- Câu hỏi riêng của từng học bổngscholarship_questions (  id              SERIAL PRIMARY KEY,  scholarship_id  INT REFERENCES scholarships(id) ON DELETE CASCADE,  label           VARCHAR(255) NOT NULL,  type            VARCHAR(20) NOT NULL,   -- TEXT | TEXTAREA | SELECT | MULTI | FILE  options         JSONB,                  -- cho SELECT/MULTI  is_required     BOOLEAN DEFAULT FALSE,  sort_order      INT DEFAULT 0);-- File đính kèm của học bổngscholarship_attachments (  id              SERIAL PRIMARY KEY,  scholarship_id  INT REFERENCES scholarships(id) ON DELETE CASCADE,  file_name       VARCHAR(255),  file_url        TEXT,  created_at      TIMESTAMP DEFAULT NOW());-- Đơn đăng kýapplications (  id              SERIAL PRIMARY KEY,  code            VARCHAR(20) UNIQUE NOT NULL,     -- HB2026-00123  scholarship_id  INT REFERENCES scholarships(id),  student_id      VARCHAR(9) NOT NULL,             -- MSSV  full_name       VARCHAR(100) NOT NULL,  dob             DATE,  gender          VARCHAR(10),  phone           VARCHAR(15) NOT NULL,  email           VARCHAR(150) NOT NULL,  class_name      VARCHAR(20) NOT NULL,  faculty         VARCHAR(100) NOT NULL,  major           VARCHAR(100) NOT NULL,  cohort          VARCHAR(5) NOT NULL,             -- K23  gpa             NUMERIC(3,2),  conduct_score   SMALLINT,  circumstance    TEXT,  status          VARCHAR(20) DEFAULT 'RECEIVED',  -- RECEIVED | REVIEWING | APPROVED | REJECTED | NEED_MORE  note_internal   TEXT,  note_to_student TEXT,  edit_token      VARCHAR(64),                     -- token sửa đơn qua email  consent_at      TIMESTAMP NOT NULL,  ip_address      VARCHAR(45),  created_at      TIMESTAMP DEFAULT NOW(),  updated_at      TIMESTAMP DEFAULT NOW(),  UNIQUE (scholarship_id, student_id));-- Câu trả lời cho câu hỏi riêngapplication_answers (  id              SERIAL PRIMARY KEY,  application_id  INT REFERENCES applications(id) ON DELETE CASCADE,  question_id     INT REFERENCES scholarship_questions(id),  answer          JSONB);-- File minh chứng của sinh viênapplication_files (  id              SERIAL PRIMARY KEY,  application_id  INT REFERENCES applications(id) ON DELETE CASCADE,  file_name       VARCHAR(255),  file_url        TEXT,  size_bytes      INT,  created_at      TIMESTAMP DEFAULT NOW());-- Lịch sử đổi trạng tháiapplication_status_logs (  id              SERIAL PRIMARY KEY,  application_id  INT REFERENCES applications(id) ON DELETE CASCADE,  from_status     VARCHAR(20),  to_status       VARCHAR(20),  changed_by      INT REFERENCES admins(id),  note            TEXT,  created_at      TIMESTAMP DEFAULT NOW());-- Tài khoản quản trịadmins (  id              SERIAL PRIMARY KEY,  email           VARCHAR(150) UNIQUE NOT NULL,  password_hash   VARCHAR(255),  full_name       VARCHAR(100),  role            VARCHAR(10) DEFAULT 'EDITOR',   -- ADMIN | EDITOR  is_active       BOOLEAN DEFAULT TRUE,  last_login_at   TIMESTAMP);-- Đăng ký nhận thông báo (v2)subscribers (  id              SERIAL PRIMARY KEY,  email           VARCHAR(150) NOT NULL,  student_id      VARCHAR(9),  category_codes  TEXT[],  unsubscribe_token VARCHAR(64),  created_at      TIMESTAMP DEFAULT NOW());-- Nhật ký nhắc hạn đã gửi (v2) – tránh gửi trùngreminder_logs (  id              SERIAL PRIMARY KEY,  scholarship_id  INT REFERENCES scholarships(id),  milestone_days  SMALLINT,            -- 60 | 30 | 7  sent_count      INT,  sent_at         TIMESTAMP DEFAULT NOW());-- Nhật ký thao tác adminaudit_logs (  id              SERIAL PRIMARY KEY,  admin_id        INT REFERENCES admins(id),  action          VARCHAR(50),  entity          VARCHAR(50),  entity_id       INT,  detail          JSONB,  created_at      TIMESTAMP DEFAULT NOW());
+124 Ví dụ form_config:
+125 {  "gpa":          { "show": true,  "required": true,  "min": 3.2 },  "conduct_score":{ "show": true,  "required": false },  "circumstance": { "show": true,  "required": true  },  "files":        { "show": true,  "required": true, "max_files": 3, "hint": "Giấy xác nhận hộ nghèo/cận nghèo" }}
+126 Trạng thái hiển thị của học bổng được tính khi truy vấn, không lưu trong cơ sở dữ liệu:
+127 SAP_MO nếu now &lt; open_at
+128 DANG_MO nếu open_at ≤ now ≤ deadline_at
+129 DA_DONG nếu now &gt; deadline_at
+130 7. API (REST)
+131 7.1. Công khai (sinh viên)
+132 Method | Endpoint | Mô tả |
+133 GET | /api/categories | Danh sách nhóm học bổng |
+134 GET | /api/scholarships?category=&status=&q=&page= | Danh sách học bổng công khai |
+135 GET | /api/scholarships/:slug | Chi tiết, kèm form_config và câu hỏi riêng |
+136 POST | /api/scholarships/:id/applications | Nộp đơn (multipart/form-data, có CAPTCHA) |
+137 POST | /api/applications/lookup | Tra cứu bằng { student_id, email } |
+138 GET | /api/applications/edit/:token | Lấy đơn để sửa |
+139 PUT | /api/applications/edit/:token | Cập nhật đơn (trước hạn nộp) |
+140 POST | /api/subscribe | Đăng ký nhận thông báo (v2) |
+141 GET | /api/calendar?year= | Lịch học bổng trong năm (v2) |
+142 7.2. Admin (yêu cầu JWT hoặc session)
+143 Method | Endpoint | Mô tả |
+144 POST | /api/admin/auth/login | Đăng nhập |
+145 GET | /api/admin/dashboard?academic_year= | Số liệu dashboard |
+146 GET/POST | /api/admin/scholarships | Danh sách / tạo mới |
+147 GET/PUT/DELETE | /api/admin/scholarships/:id | Xem / sửa / xóa (xóa mềm) |
+148 POST | /api/admin/scholarships/:id/clone | Nhân bản sang năm học mới |
+149 GET | /api/admin/scholarships/:id/applications | Danh sách đơn |
+150 GET | /api/admin/scholarships/:id/export | Xuất Excel |
+151 GET | /api/admin/scholarships/:id/files.zip | Tải toàn bộ minh chứng |
+152 GET | /api/admin/applications/:id | Chi tiết đơn |
+153 PATCH | /api/admin/applications/:id/status | Đổi trạng thái { status, note_to_student, notify } |
+154 PATCH | /api/admin/applications/bulk-status | Đổi trạng thái hàng loạt |
+155 CRUD | /api/admin/categories, /majors, /classes, /admins | Danh mục, tài khoản |
+156 Phản hồi lỗi chuẩn:
+157 { "success": false, "error": { "code": "DUPLICATE_APPLICATION", "message": "Bạn đã đăng ký học bổng này." } }
+158 8. Giao diện (sitemap)
+159 /                         Trang chủ/hoc-bong                 Danh sách học bổng (lọc, tìm kiếm)/hoc-bong/:slug           Chi tiết học bổng/hoc-bong/:slug/dang-ky   Form đăng ký/dang-ky-thanh-cong       Trang xác nhận (mã đơn)/tra-cuu                  Tra cứu trạng thái đơn/sua-don/:token           Sửa đơn/lich-hoc-bong            Lịch học bổng trong năm (v2)/admin/login/admin                    Dashboard/admin/hoc-bong           Danh sách học bổng/admin/hoc-bong/tao-moi/admin/hoc-bong/:id       Sửa học bổng + cấu hình form/admin/hoc-bong/:id/don   Danh sách đơn của học bổng/admin/don/:id            Chi tiết đơn/admin/danh-muc/admin/tai-khoan/admin/cau-hinh
+160 Yêu cầu giao diện:
+161 Responsive, ưu tiên điện thoại (phần lớn sinh viên dùng điện thoại).
+162 Màu chủ đạo theo nhận diện của Khoa CNTT, Trường ĐH Lạc Hồng.
+163 Form đăng ký chia 3 bước: Thông tin cá nhân → Thông tin học tập và hoàn cảnh → Minh chứng và xác nhận. Có thanh tiến trình.
+164 Ghi nhớ dữ liệu form tạm thời trên trình duyệt để sinh viên không mất dữ liệu khi lỡ tải lại trang.
+165 9. Email tự động
+166 Sự kiện | Người nhận | Nội dung chính |
+167 Nộp đơn thành công | Sinh viên | Mã đơn, tên học bổng, liên kết sửa đơn, liên kết tra cứu |
+168 Đổi trạng thái (Đạt / Không đạt / Cần bổ sung) | Sinh viên | Trạng thái mới, ghi chú của Admin |
+169 Có học bổng mới (v2) | Người đăng ký nhận tin | Tên, nhóm, hạn nộp, liên kết |
+170 Nhắc hạn 60 / 30 / 7 ngày (v2) | Người đăng ký nhận tin thuộc nhóm phù hợp | Tên học bổng, số ngày còn lại |
+171 Tổng hợp hằng ngày (tùy chọn) | Admin | Số đơn mới trong ngày theo từng học bổng |
+172 Job nhắc hạn (cron chạy 08:00 mỗi ngày): với mỗi học bổng PUBLISHED có deadline_at − today ∈ {60, 30, 7} và chưa có bản ghi trong reminder_logs cho mốc đó, gửi email rồi ghi log.
+173 10. AI (phiên bản 2)
+174 Chuẩn hóa thông báo: Admin dán nội dung thông báo gốc (văn bản hoặc PDF), LLM trích xuất thành JSON gồm title, sponsor, amount, quota, eligibility, required_docs, open_at, deadline_at, rồi điền sẵn vào form tạo học bổng. Admin kiểm tra lại trước khi đăng.
+175 Gợi ý học bổng: dựa trên khóa, ngành, GPA và nhóm quan tâm mà sinh viên khai báo, xếp hạng các học bổng đang mở theo mức phù hợp. Bước đầu dùng luật lọc theo điều kiện, sau đó mới thêm LLM để giải thích lý do gợi ý.
+176 Dự báo chu kỳ: dựa trên expected_month và lịch sử các năm (cloned_from_id), hiển thị các học bổng "dự kiến mở" trong 12 tháng tới trên trang Lịch học bổng.
+177 11. Yêu cầu phi chức năng
+178 Bảo mật:
+179 HTTPS; mật khẩu băm bằng bcrypt; JWT hết hạn sau 8 giờ.
+180 Phân quyền theo vai trò ở cả API lẫn giao diện.
+181 File minh chứng lưu ở kho riêng tư, tải về qua liên kết có chữ ký và có thời hạn, không để công khai.
+182 Kiểm tra định dạng và kích thước file ở phía server.
+183 Dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP):
+184 Hiển thị thông báo mục đích thu thập dữ liệu.
+185 Bắt buộc tích đồng ý.
+186 Chỉ Admin và Editor xem được thông tin sinh viên.
+187 Có chức năng xóa hoặc ẩn danh dữ liệu sau một thời hạn lưu trữ do Khoa quy định.
+188 Hiệu năng: trang danh sách tải dưới 2 giây; chịu được khoảng 500 lượt nộp đơn trong ngày cao điểm.
+189 Sao lưu: sao lưu cơ sở dữ liệu tự động hằng ngày, giữ 30 bản.
+190 Ghi nhận số liệu: đếm lượt xem học bổng và lượt nộp đơn. Đây là số liệu minh chứng hiệu quả cho báo cáo nghiệm thu.
+191 12. Công nghệ đề xuất
+192 Thành phần | Lựa chọn A (khuyến nghị) | Lựa chọn B |
+193 Frontend + Backend | Next.js 14 (App Router) + TypeScript | React (Vite) + Node.js/Express hoặc Laravel |
+194 Giao diện | Tailwind CSS + shadcn/ui | Ant Design |
+195 Cơ sở dữ liệu | PostgreSQL (Supabase) | MySQL |
+196 ORM | Prisma | Sequelize / Eloquent |
+197 Lưu file | Supabase Storage / S3 | Thư mục trên máy chủ của Trường |
+198 Email | Resend / Gmail SMTP | SMTP của Trường |
+199 Xuất Excel | exceljs | PhpSpreadsheet |
+200 CAPTCHA | Cloudflare Turnstile | Google reCAPTCHA v3 |
+201 Cron | Vercel Cron / node-cron | Cron của máy chủ |
+202 AI | API LLM (Claude/Gemini) |  |
+203 Triển khai | Vercel + Supabase | Máy chủ của Trường (Docker) |
+204 13. Lộ trình triển khai (bám theo mốc sáng kiến)
+205 Thời gian | Công việc | Kết quả |
+206 12/2026 | Chốt đặc tả, thiết kế cơ sở dữ liệu, giao diện mẫu | Tài liệu này và bản thiết kế |
+207 01/2027 | Phát triển MVP: học bổng, form đăng ký, trang admin, xuất Excel | Bản chạy thử nội bộ |
+208 02/2027 | Nhập dữ liệu học bổng thật của Khoa; kiểm thử; sửa lỗi | Bản beta |
+209 03/2027 | Triển khai thử nghiệm cho sinh viên Khoa CNTT; bổ sung nhắc hạn | Số liệu sử dụng thực tế |
+210 Trước 06/4/2027 | Tổng hợp số liệu, viết báo cáo nghiệm thu (Mẫu 3) | Hồ sơ nghiệm thu |
+211 Sau nghiệm thu | Phiên bản 2: AI, lịch dự báo, mở rộng cho giảng viên |  |
+212 14. Chỉ số cần thu thập cho nghiệm thu sáng kiến
+213 Hệ thống cần xuất được các số liệu sau theo năm học (trang Dashboard → nút "Xuất báo cáo"):
+214 Số học bổng đã đăng, chia theo 4 nhóm.
+215 Tổng lượt xem trang học bổng.
+216 Số sinh viên đăng ký (đếm MSSV không trùng) và tổng số đơn.
+217 Số đơn nộp trong 7 ngày cuối trước hạn so với nộp sớm (cho thấy tác dụng của nhắc hạn).
+218 Số sinh viên đạt học bổng và tổng giá trị học bổng.
+219 Số sinh viên có hoàn cảnh khó khăn đã tiếp cận học bổng nhóm KHO_KHAN.
+220 Thời gian Admin xử lý một đợt học bổng (từ ngày đăng đến ngày công bố kết quả).
+221 15. Tiêu chí hoàn thành MVP (Definition of Done)
+222 ☐ Sinh viên xem danh sách, lọc, xem chi tiết học bổng trên điện thoại và máy tính.
+223 ☐ Sinh viên nộp đơn thành công, nhận email kèm mã đơn; không nộp trùng được.
+224 ☐ Sinh viên tra cứu được trạng thái bằng MSSV + email.
+225 ☐ Admin đăng nhập, tạo / sửa / ẩn học bổng, cấu hình được trường form.
+226 ☐ Admin xem, lọc, đổi trạng thái đơn; sinh viên nhận email khi đổi trạng thái.
+227 ☐ Admin xuất Excel danh sách đơn và tải file minh chứng dạng .zip.
+228 ☐ Dashboard hiển thị đúng số liệu theo năm học.
+229 ☐ Đã kiểm thử: đăng ký trùng, quá hạn, file sai định dạng, spam form.

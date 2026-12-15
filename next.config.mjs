@@ -1,0 +1,17 @@
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
+
+export default (phase) => ({
+  distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next" : ".next-release",
+  outputFileTracingIncludes: { "/api/**": ["./public/lhu.png", "./lib/schema.sql"] },
+  serverExternalPackages: [
+    "pg",
+    "@electric-sql/pglite",
+    "exceljs",
+    "jszip",
+    "nodemailer",
+    "bcryptjs",
+    "sanitize-html",
+    "unpdf",
+  ],
+  devIndicators: false,
+});

@@ -1,0 +1,251 @@
+"use client";
+import { useState, useRef, useEffect } from "react";
+import { Row, fields, statuses, time } from "@/lib/shared";
+import { Input, api, Notice, useData, Wait } from "./common";
+export function StatusForm({
+  v,
+  set,
+  batch,
+}: {
+  batch?: boolean;
+  v: Row;
+  set: (v: Row) => void;
+}) {
+  return (
+    <>
+      <Input
+        id={batch ? "batch-status" : "status"}
+        k="status"
+        label="Trạng thái"
+        v={v}
+        set={(next: Row) => set({ ...next, note_to_student: "" })}
+        options={Object.entries(statuses).map(([value, label]) => ({
+          value,
+          label,
+        }))}
+      />
+      <Input
+        id={batch ? "batch-student" : "note_to_student"}
+        k="note_to_student"
+        label={
+          v.status === "REJECTED"
+            ? "Lý do không đạt gửi sinh viên"
+            : v.status === "NEED_MORE"
+              ? "Yêu cầu bổ sung gửi sinh viên"
+              : "Ghi chú gửi sinh viên"
+        }
+        type="textarea"
+        v={v}
+        set={set}
+      />
+      {["APPROVED", "REJECTED"].includes(v.status) && (
+        <p className="notice">
+          Kết quả và ghi chú chỉ hiện với sinh viên khi Admin công bố theo học
+          bổng.
+        </p>
+      )}
+      {v.status === "NEED_MORE" && (
+        <p>
+          Yêu cầu bổ sung hiển thị ngay khi lưu. Hãy ghi rõ minh chứng còn
+          thiếu.
+        </p>
+      )}
+      <label className="check">
+        <input
+          type="checkbox"
+          checked={v.notify}
+          onChange={(e) => set({ ...v, notify: e.target.checked })}
+        />
+        Gửi email khi công bố kết quả hoặc khi yêu cầu bổ sung
+      </label>
+    </>
+  );
+}
+export function One({
+  id,
+  done,
+  admin,
+}: {
+  id: string;
+  admin: boolean;
+  done?: () => void;
+}) {
+  const [saving, setSaving] = useState(false);
+  const { data: r, error, reload } = useData("admin/applications/" + id),
+    [draft, V] = useState<Row | null>(null),
+    [msg, M] = useState("");
+  if (!r) return <Wait error={error} />;
+  const v = draft ?? {
+    status: r.status,
+    note_internal: r.note_internal,
+    note_to_student: r.note_to_student,
+    updated_at: r.updated_at,
+    notify: r.result_notify !== false,
+  };
+  return (
+    <>
+      <span className="eyebrow">
+        {r.code} · {r.title}
+      </span>
+      <h1>{r.data.full_name}</h1>
+      <p>
+        {statuses[r.status]}
+        {r.result_pending
+          ? " · Chờ công bố · Sinh viên đang thấy " + statuses[r.public_status]
+          : ""}{" "}
+        · Nộp lúc {time(r.created_at)}
+      </p>
+      <div className="twocol">
+        <div className="panel">
+          <h2>Thông tin hồ sơ</h2>
+          {Object.entries(fields)
+            .filter(([k]) => k !== "files")
+            .map(([k, l]) => (
+              <div key={k} className="listrow">
+                <span>{l}</span>
+                <b>{r.data[k] === "" ? "—" : (r.data[k] ?? "—")}</b>
+              </div>
+            ))}
+          {Object.entries(r.data.answers || {}).map(([k, v]) => (
+            <p key={k}>
+              <b>{r.data.labels?.[k] || k}</b> · {String(v)}
+            </p>
+          ))}
+          <h3>Minh chứng</h3>
+          {r.files.map((f: Row) => (
+            <p key={f.id}>
+              <a href={f.url}>
+                {r.data.labels?.[f.field] ||
+                  (f.field === "supplement" ? "Bổ sung" : "Minh chứng")}{" "}
+                · {f.name} ↓
+              </a>
+            </p>
+          ))}
+        </div>
+        <div>
+          <div className="panel" inert={saving} aria-busy={saving}>
+            <h2>Xét duyệt</h2>
+            <StatusForm v={v} set={V} />
+            <Input
+              k="note_internal"
+              v={v}
+              set={V}
+              label="Ghi chú nội bộ"
+              type="textarea"
+            />
+            <button
+              disabled={saving || !v.status}
+              onClick={async () => {
+                if (saving) return;
+                setSaving(true);
+                M("");
+                try {
+                  await api("admin/applications/" + id + "/status", "PATCH", v);
+                  window.dispatchEvent(new Event("fit-review"));
+                  if (done) {
+                    done();
+                    return;
+                  }
+                  V(null);
+                  reload();
+                  M("Đã lưu hồ sơ.");
+                } catch (e: any) {
+                  M(e.message);
+                } finally {
+                  setSaving(false);
+                }
+              }}
+            >
+              {saving ? "Đang lưu…" : "Lưu kết quả"}
+            </button>
+            {admin &&
+              !r.result_pending &&
+              ["APPROVED", "REJECTED", "NEED_MORE"].includes(
+                r.public_status,
+              ) && (
+                <div className="actions">
+                  <button
+                    className="secondary"
+                    disabled={saving || !!draft}
+                    onClick={async () => {
+                      if (
+                        !confirm(
+                          "Gửi lại kết quả đã công bố “" +
+                            statuses[r.public_status] +
+                            "” đến " +
+                            r.email +
+                            "?",
+                        )
+                      )
+                        return;
+                      setSaving(true);
+                      try {
+                        await api("admin/outbox/" + id + "/result", "POST", {
+                          updated_at: r.updated_at,
+                        });
+                        M(
+                          "Đã xếp hàng gửi lại. Xem trạng thái thực tế trong Cấu hình → Email giao dịch.",
+                        );
+                      } catch (e: any) {
+                        M(e.message);
+                      } finally {
+                        setSaving(false);
+                      }
+                    }}
+                  >
+                    Gửi lại kết quả đã công bố
+                  </button>
+                </div>
+              )}
+            <Notice text={msg} />
+          </div>
+          <h3>Lịch sử trạng thái</h3>
+          {r.logs.map((l: Row) => (
+            <p key={l.id}>
+              {time(l.created_at)} · {l.name || "Sinh viên"} ·{" "}
+              {statuses[l.current]} {l.note && " · " + l.note}
+            </p>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function ReviewDialog({
+  id,
+  close,
+  admin,
+}: {
+  id: number;
+  admin: boolean;
+  close: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
+  return (
+    <dialog
+      className="fit-review"
+      aria-label="Xét duyệt hồ sơ"
+      ref={ref}
+      onCancel={(e) => {
+        if (ref.current?.querySelector("[aria-busy=true]")) e.preventDefault();
+      }}
+      onClose={close}
+    >
+      <button
+        type="button"
+        className="secondary fit-dismiss"
+        onClick={() => {
+          if (!ref.current?.querySelector("[aria-busy=true]"))
+            ref.current?.close();
+        }}
+      >
+        Đóng
+      </button>
+      <One admin={admin} id={String(id)} done={close} />
+    </dialog>
+  );
+}
