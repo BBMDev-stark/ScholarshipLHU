@@ -1,4 +1,5 @@
 import Site from "@/ui/Site";
+import { siteMeta } from "@/lib/service";
 import { db, flatten } from "@/lib/db";
 export const dynamic = "force-dynamic";
 export default async function Page({
@@ -22,5 +23,6 @@ export default async function Page({
       .map(flatten)
       .map((s) => JSON.parse(JSON.stringify(s)));
   }
-  return <Site key={path.join("/")} path={path} home={home} />;
+  const meta = path[0] === "admin" ? await siteMeta((await db()).q) : undefined;
+  return <Site key={path.join("/")} path={path} home={home} initialMeta={meta} />;
 }

@@ -74,6 +74,7 @@ export async function db() {
         await q(schema);
       }
       stage = "catalogs";
+      const defaults: string[][] = [];
       for (const [kind, items] of Object.entries({
         category: {
           NOI_BO: "Nội bộ Khoa / Trường",
@@ -88,10 +89,13 @@ export async function db() {
         class: { "23AI111": "23AI111" },
       }))
         for (const [code, name] of Object.entries(items))
-          await q(
-            "INSERT INTO catalogs(kind,code,name) VALUES($1,$2,$3) ON CONFLICT DO NOTHING",
-            [kind, code, name],
-          );
+          defaults.push([kind, code, name]);
+      await q(
+        "INSERT INTO catalogs(kind,code,name) VALUES " +
+          defaults.map((_, i) => `($${3*i+1},$${3*i+2},$${3*i+3})`).join(",") +
+          " ON CONFLICT DO NOTHING",
+        defaults.flat(),
+      );
       await q("INSERT INTO settings VALUES (1,$1) ON CONFLICT DO NOTHING", [
         JSON.stringify({
           faculty: "Khoa Công nghệ thông tin",

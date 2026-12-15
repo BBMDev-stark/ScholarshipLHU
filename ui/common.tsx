@@ -13,11 +13,12 @@ export async function api(url: string, method = "GET", data?: any) {
   if (!r.ok) throw Error(v.error?.message || "Không thể tải dữ liệu");
   return v;
 }
-export function useData(url: string) {
-  const [data, set] = useState<any>(null),
+export function useData(url: string, initial?: Row) {
+  const [data, set] = useState<any>(initial ?? null),
     [error, err] = useState(""),
     [rev, refresh] = useState(0);
   useEffect(() => {
+    if (initial && !rev) return;
     let alive = true;
     set(null);
     err("");
@@ -27,17 +28,22 @@ export function useData(url: string) {
     return () => {
       alive = false;
     };
-  }, [url, rev]);
-  return { data, error, reload: () => refresh((x) => x + 1) };
+  }, [url, rev, initial]);
+  return { data: initial && !rev ? initial : data, error, reload: () => refresh((x) => x + 1) };
 }
 export function Wait({ error }: { error?: string }) {
+  if (!error) return (
+    <div className="fit-progress" role="status" aria-label="Đang tải nội dung">
+      <span aria-hidden="true" />
+    </div>
+  );
   return (
     <p
-      role={error ? "alert" : "status"}
-      data-tone={error ? "error" : "info"}
+      role="alert"
+      data-tone="error"
       className="notice fit-feedback"
     >
-      {error || "Đang tải…"}
+      {error}
     </p>
   );
 }

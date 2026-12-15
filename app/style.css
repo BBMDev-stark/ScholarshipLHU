@@ -904,3 +904,9 @@ textarea:focus-visible {
     position: static;
   }
 }
+
+.fit-progress {display:grid;place-items:center;padding:38px 0;width:100%}
+.fit-progress span {display:block;width:min(176px,70%);height:4px;background:#cfdeea;overflow:hidden;border-radius:2px}
+.fit-progress span::before {content:"";display:block;width:48%;height:100%;background:linear-gradient(90deg,#00396e 80%,#f3b522 80%);animation:fit-travel 1.05s ease-in-out infinite alternate}
+@keyframes fit-travel {to{transform:translateX(108%)}}
+@media(prefers-reduced-motion:reduce){.fit-progress span::before{animation:none;transform:translateX(54%)}}

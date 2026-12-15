@@ -23,6 +23,7 @@ export function need(
 }
 export async function session(q: Query) {
   const token = (await cookies()).get("fit_session")?.value || "";
+  if (!token) return;
   return (
     await q(
       "SELECT a.id,a.name,a.email,a.role FROM sessions s JOIN admins a ON a.id=s.admin_id WHERE s.token=$1 AND s.expires>now() AND a.active",
@@ -38,6 +39,16 @@ export async function actor(q: Query, full = false) {
 }
 export async function catalogs(q: Query) {
   return q("SELECT * FROM catalogs ORDER BY kind,name");
+}
+export async function siteMeta(q: Query) {
+  const [s, items, actor] = await Promise.all([config(q), catalogs(q), session(q)]);
+  return {
+    catalogs: items.filter(c => c.active), actor,
+    siteKey: s.captcha ? process.env.TURNSTILE_SITE_KEY : null,
+    faculty: s.faculty, ai: !!process.env.GEMINI_API_KEY,
+    localMail: !process.env.DATABASE_URL && !process.env.SMTP_HOST,
+    logo: s.logo || "",
+  };
 }
 export async function scholarship(
   q: Query,

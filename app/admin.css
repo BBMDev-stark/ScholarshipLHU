@@ -1929,3 +1929,5 @@ dialog.fit-confirm {
  .fit-confirm .confirm-actions {padding:14px 16px;gap:8px;flex-wrap:wrap}
  .fit-confirm button {font-size:13px;padding:10px;flex:auto}
 }
+.fit-user .fit-faculty-mark {display:flex;align-items:center;gap:3px;background:white;border-radius:4px;padding:2px 6px 2px 3px;color:#00396e;font-size:14px;font-weight:700}
+.fit-faculty-mark img {object-fit:contain}

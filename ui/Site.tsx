@@ -496,11 +496,13 @@ function Lookup() {
 export default function Site({
   path: p,
   home,
+  initialMeta,
 }: {
   path: string[];
   home: Row[];
+  initialMeta?: Row;
 }) {
-  const { data, error } = useData("meta"),
+  const { data, error } = useData("meta", initialMeta),
     meta = data || {},
     [menu, show] = useState(false),
     [code, C] = useState<string | null>(null);

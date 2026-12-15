@@ -13,6 +13,7 @@ import {
   need,
   scholarship,
   session,
+  siteMeta,
   validLink,
 } from "@/lib/service";
 import { phase } from "@/lib/shared";
@@ -119,16 +120,7 @@ async function route(
       return out instanceof Response ? out : json(out);
     }
     if (p[0] === "meta") {
-      const s = await config(q);
-      return json({
-        catalogs: (await catalogs(q)).filter((c) => c.active),
-        actor: await session(q),
-        siteKey: s.captcha ? process.env.TURNSTILE_SITE_KEY : null,
-        faculty: s.faculty,
-        ai: !!process.env.GEMINI_API_KEY,
-        localMail: !process.env.DATABASE_URL && !process.env.SMTP_HOST,
-        logo: s.logo || "",
-      });
+      return json(await siteMeta(q));
     }
     if (p[0] === "categories")
       return json(

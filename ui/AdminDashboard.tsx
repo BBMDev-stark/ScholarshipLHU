@@ -123,9 +123,9 @@ export function AdminShell({
       </div>
       <div className="fit-user">
         <div>
-          <b>{a.name?.trim().charAt(0).toUpperCase() || "A"}</b>
+          <div className="fit-faculty-mark"><img src="/lhu.png" width="46" height="32" alt="Đại học Lạc Hồng" />FIT</div>
           <span>
-            {a.name}
+            {a.name === "Quản trị Khoa" ? "Khoa CNTT" : a.name}
             <small>{full ? "Quản trị viên" : "Biên tập viên"}</small>
           </span>
         </div>
