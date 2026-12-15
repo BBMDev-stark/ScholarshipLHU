@@ -16,6 +16,7 @@ import {
   validLink,
 } from "@/lib/service";
 import { phase } from "@/lib/shared";
+import { allowedOrigin } from "@/lib/request-origin";
 import { opportunities, reminders } from "@/lib/opportunities";
 export const dynamic = "force-dynamic";
 async function route(
@@ -27,15 +28,10 @@ async function route(
     const { q } = await db();
     const m = req.method,
       u = req.nextUrl;
-    if (m !== "GET" && req.headers.get("origin"))
+    const origin = req.headers.get("origin");
+    if (m !== "GET" && origin !== null)
       need(
-        req.headers.get("origin") === (process.env.APP_URL || u.origin) ||
-          (!process.env.DATABASE_URL &&
-            ["127.0.0.1", "localhost"].includes(
-              new URL(req.headers.get("origin")!).hostname,
-            ) &&
-            new URL(req.headers.get("origin")!).host ===
-              req.headers.get("host")),
+        allowedOrigin(origin, req.headers.get("host"), u.origin),
         "Nguồn yêu cầu không hợp lệ",
         403,
       );
